@@ -50,6 +50,7 @@ function renderTasks() {
         const actions = document.createElement("div");
         actions.className = "task-actions";
 
+        // Complete / Undo button
         const completeBtn = document.createElement("button");
         completeBtn.textContent = task.completed ? "Undo" : "Done";
         completeBtn.className = "complete-btn";
@@ -60,6 +61,22 @@ function renderTasks() {
             renderTasks();
         });
 
+        // Edit button
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.className = "complete-btn";
+
+        editBtn.addEventListener("click", () => {
+            const newName = prompt("Edit task:", task.name);
+
+            if (newName !== null && newName.trim() !== "") {
+                task.name = newName.trim();
+                saveTasks();
+                renderTasks();
+            }
+        });
+
+        // Delete button
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
         deleteBtn.className = "delete-btn";
@@ -70,7 +87,9 @@ function renderTasks() {
             renderTasks();
         });
 
+        // Add buttons to actions
         actions.appendChild(completeBtn);
+        actions.appendChild(editBtn);
         actions.appendChild(deleteBtn);
 
         li.appendChild(span);
